@@ -1,0 +1,17 @@
+name: msg
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'aW1wb3J0IGlvLCByZQpuZXcgPSAnbXNnczpbItil2LLZitmDINmK2Kcg2YXYsdmK2YXYnyDwn4y4Iiwi2KzYqNiq2YTZgyDYrdiq2Kkg2YXZhiDYp9mE2LHYqNmK2Lkg2LnZhNmJINmC2K8g2YLZhNio2YMg4pyoIiwi2YPZhCDZiNix2K/YqSDZh9mG2Kcg2YTZitmD2Yog2KXZhtiq2Yog8J+SlyJdJwpwID0gJ2FwcC5qcycKcyA9IGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCnMyID0gcmUuc3ViKHInbXNnczpcW1teXF1dKlxdJywgbGFtYmRhIG06IG5ldywgcywgY291bnQ9MSkKcHJpbnQoJ2NoYW5nZWQnLCBzMiAhPSBzKQppby5vcGVuKHAsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoczIpCmggPSAnaW5kZXguaHRtbCcKdCA9IGlvLm9wZW4oaCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmlmICdhcHAuanM/dj0zJyBub3QgaW4gdDoKICAgIHQgPSB0LnJlcGxhY2UoJ2FwcC5qcz92PTInLCAnYXBwLmpzP3Y9MycpCmlvLm9wZW4oaCwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZSh0KQpwcmludCgndjMnLCB0LmNvdW50KCdhcHAuanM/dj0zJykpCg==' | base64 -d > /tmp/m.py
+          python3 /tmp/m.py
+          grep -o 'app.js?v=[0-9]' index.html | head -2
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m msg || true
+          git push
