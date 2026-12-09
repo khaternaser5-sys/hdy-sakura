@@ -1,0 +1,15 @@
+name: fx
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i 's#</head>#<style>.nh-name{background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;animation:none!important;filter:none!important}.nh-name *{-webkit-text-fill-color:currentColor!important}.nh-mega{line-height:1.6!important}</style></head>#' index.html
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m fx || true
+          git push
