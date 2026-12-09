@@ -1,0 +1,17 @@
+name: fix2
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --break-system-packages -q pillow
+          echo 'aW1wb3J0IGlvLCBvcywgcmUKZm9yIGYgaW4gWydhcHAuanMnLCAnaW5kZXguaHRtbCddOgogICAgaWYgbm90IG9zLnBhdGguZXhpc3RzKGYpOgogICAgICAgIGNvbnRpbnVlCiAgICBzID0gaW8ub3BlbihmLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIHMgPSBzLnJlcGxhY2UoJ9mD2YTZhdipINin2YTYs9ixIGRlbW8nLCAn2YPZhNmF2Kkg2KfZhNiz2LE6IGRlbW8nKQogICAgcyA9IHMucmVwbGFjZSgn2YPZhNmF2Kkg2KfZhNiz2LEg2YTZhNiq2KzYsdio2Kk6IGRlbW8nLCAn2YPZhNmF2Kkg2KfZhNiz2LE6IGRlbW8nKQogICAgcyA9IHMucmVwbGFjZSgn2YPZhNmF2Kkg2KfZhNiz2LEg2YTZhNiq2KzYsdio2KknLCAn2YPZhNmF2Kkg2KfZhNiz2LEnKQogICAgcyA9IHJlLnN1YihyJ2ltZy8oXGR7Mn1cLmpwZylcP3Y9XGQrJywgbGFtYmRhIG06ICdpbWcvJyArIG0uZ3JvdXAoMSkgKyAnP3Y9OCcsIHMpCiAgICBzID0gcmUuc3ViKHInYXBwXC5qc1w/dj1cZCsnLCAnYXBwLmpzP3Y9OCcsIHMpCiAgICBpby5vcGVuKGYsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKcHJpbnQoJ2NvbG9uIGZpeGVkJykK' | base64 -d > /tmp/f.py
+          python3 /tmp/f.py
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m fix2 || true
+          git push
